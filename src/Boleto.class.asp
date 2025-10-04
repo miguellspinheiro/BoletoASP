@@ -517,6 +517,11 @@ Class BoletoASP
 	' Fator do vencimento
 	Private Function calculaFator()
 		i_fator = DateDiff("d", i_dataBase, i_dataVencimento)
+		' miguellspinheiro: para vencimentos a partir de 22/02/2025, ifator supera o máximo de 9999 dias
+		' miguellspinheiro: o Santander orientou que o fator para 22/02/2025 fosse 1000. Notei que basta subtrair 9000 doravante
+		Do While i_fator >= 10000
+			i_fator = i_fator - 9000
+		Loop
 	End Function
 	
 	
