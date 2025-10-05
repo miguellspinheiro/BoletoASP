@@ -2,12 +2,12 @@
 ' ####################################################################################
 '
 ' Gerador de Boletos em ASP por RCDMK <rcdmk[at]hotmail[dot]com>
-' Início em 29/04/2012
+' InÃ­cio em 29/04/2012
 '
-' Define um layout padrão para geração de boleto em HTML
-' Deve ser utilizado como modelo para criação de outros layouts mais específicos
+' Define um layout padrÃ£o para geraÃ§Ã£o de boleto em HTML
+' Deve ser utilizado como modelo para criaÃ§Ã£o de outros layouts mais especÃ­ficos
 '
-' ## Lisença #########################################################################
+' ## LisenÃ§a #########################################################################
 '
 ' The MIT License (MIT)  - http://opensource.org/licenses/MIT
 ' 
@@ -33,7 +33,7 @@
 '
 ' ####################################################################################
 '
-' Recebe o objeto boleto da sessão (preenchida ao chamar o método HTML() do boleto)
+' Recebe o objeto boleto da sessÃ£o (preenchida ao chamar o mÃ©todo HTML() do boleto)
 Dim boleto
 Set boleto = Session("BoletoASP")
 %>
@@ -134,6 +134,15 @@ Set boleto = Session("BoletoASP")
 		font-size : 9px;
 		font-family : verdana, arial
 	}
+		.Boleto td.Modosimplificado {
+		font-size: 15px;
+		font-family: arial, verdana;
+		font-weight : bold;
+		text-align: center;
+		vertical-align: bottom;
+		border-bottom: 1px solid #000000;
+		padding-bottom : 4px;
+	}
 </style>
 <table cellspacing="0" cellpadding="0" border="0" class="Boleto">
 	<tr>
@@ -153,9 +162,9 @@ Set boleto = Session("BoletoASP")
 		<td colspan="11">
 			<ul class="BoletoInstrucoes">
 				<li>Imprima em papel A4 ou Carta</li>
-				<li>Utilize margens mínimas a direita e a esquerda</li>
+				<li>Utilize margens mÃ­nimas a direita e a esquerda</li>
 				<li>Recorte na linha pontilhada</li>
-				<li>Não rasure o código de barras</li>
+				<li>NÃ£o rasure o cÃ³digo de barras</li>
 			</ul>
 		</td>
 	</tr>
@@ -163,7 +172,7 @@ Set boleto = Session("BoletoASP")
 		<td colspan="11" class="BoletoPontilhado">&nbsp;</td>
 	</tr>
 	<tr>
-		<td colspan="4" class="BoletoLogo"><img src="imagens/<%= boleto.Banco.Numero %>.jpg"></td>
+		<td colspan="4" class="BoletoLogo"><img src="<%= boleto.PastaImagens & "/" & boleto.Banco.Numero %>.jpg"></td>
 		<td colspan="2" class="BoletoCodigoBanco"><%= boleto.Banco.Numero %>-<%= boleto.Mod11(boleto.Banco.Numero, "") %></td>
 		<td colspan="6" class="BoletoLinhaDigitavel"><%= boleto.LinhaDigitavel() %></td>
 	</tr>
@@ -177,7 +186,7 @@ Set boleto = Session("BoletoASP")
 	</tr>
 	<tr>
 		<td colspan="10" class="BoletoTituloEsquerdo">Cedente</td>
-		<td class="BoletoTituloDireito">Agência/Código do Cedente</td>
+		<td class="BoletoTituloDireito">AgÃªncia/CÃ³digo do Cedente</td>
 	</tr>
 	<tr>
 		<td colspan="10" class="BoletoValorEsquerdo" style="text-align: left; padding-left : 0.1cm"><%= boleto.CedenteNome %></td>
@@ -185,11 +194,11 @@ Set boleto = Session("BoletoASP")
 	</tr>
 	<tr>
 		<td colspan="3" class="BoletoTituloEsquerdo">Data do Documento</td>
-		<td colspan="4" class="BoletoTituloEsquerdo">Número do Documento</td>
-		<td class="BoletoTituloEsquerdo">Espécie</td>
+		<td colspan="4" class="BoletoTituloEsquerdo">NÃºmero do Documento</td>
+		<td class="BoletoTituloEsquerdo">EspÃ©cie</td>
 		<td class="BoletoTituloEsquerdo">Aceite</td>
 		<td class="BoletoTituloEsquerdo">Data do Processamento</td>
-		<td class="BoletoTituloDireito">Nosso Número</td>
+		<td class="BoletoTituloDireito">Nosso NÃºmero</td>
 	</tr>
 	<tr>
 		<td colspan="3" class="BoletoValorEsquerdo"><%= boleto.DataDocumento %></td>
@@ -216,7 +225,7 @@ Set boleto = Session("BoletoASP")
 		<td class="BoletoValorDireito"><%= formatNumber(boleto.ValorDocumento, 2) %></td>
 	</tr>
 	<tr>
-		<td colspan="10" class="BoletoTituloEsquerdo">Instruções (termo de responsabilidade do cedente)</td>
+		<td colspan="10" class="BoletoTituloEsquerdo">InstruÃ§Ãµes (termo de responsabilidade do cedente)</td>
 		<td class="BoletoTituloDireito">(-) Desconto</td>
 	</tr>
 	<tr>
@@ -224,7 +233,7 @@ Set boleto = Session("BoletoASP")
 		<td class="BoletoValorDireito">&nbsp;</td>
 	</tr>
 	<tr>
-		<td class="BoletoTituloDireito">(-) Outras Deduções/Abatimento</td>
+		<td class="BoletoTituloDireito">(-) Outras DeduÃ§Ãµes/Abatimento</td>
 	</tr>
 	<tr>
 		<td class="BoletoValorDireito">&nbsp;</td>
@@ -236,7 +245,7 @@ Set boleto = Session("BoletoASP")
 		<td class="BoletoValorDireito">&nbsp;</td>
 	</tr>
 	<tr>
-		<td class="BoletoTituloDireito">(+) Outros Acréscimos</td>
+		<td class="BoletoTituloDireito">(+) Outros AcrÃ©scimos</td>
 	</tr>
 	<tr>
 		<td class="BoletoValorDireito">&nbsp;</td>
@@ -263,7 +272,7 @@ Set boleto = Session("BoletoASP")
 		<td colspan="9" class="BoletoValorSacador"><%= boleto.SacadorNome %></td>
 	</tr>
 	<tr>
-		<td colspan="11" class="BoletoTituloDireito" style="text-align: right; padding-right: 0.1cm">Recibo do Sacado - Autenticação Mecânica</td>
+		<td colspan="11" class="BoletoTituloDireito" style="text-align: right; padding-right: 0.1cm">Recibo do Sacado - AutenticaÃ§Ã£o MecÃ¢nica</td>
 	</tr>
 	<tr>
 		<td colspan="11" height="60" valign="top">&nbsp;</td>
@@ -272,7 +281,7 @@ Set boleto = Session("BoletoASP")
 		<td colspan="11" class="BoletoPontilhado">&nbsp;</td>
 	</tr>
 	<tr>
-		<td colspan="4" class="BoletoLogo"><img src="imagens/<%= boleto.Banco.Numero %>.jpg"></td>
+		<td colspan="4" class="BoletoLogo"><img src="<%= boleto.PastaImagens & "/" & boleto.Banco.Numero %>.jpg"></td>
 		<td colspan="2" class="BoletoCodigoBanco"><%= boleto.Banco.Numero %>-<%= boleto.Mod11(boleto.Banco.Numero, "") %></td>
 		<td colspan="6" class="BoletoLinhaDigitavel"><%= boleto.LinhaDigitavel() %></td>
 	</tr>
@@ -286,7 +295,7 @@ Set boleto = Session("BoletoASP")
 	</tr>
 	<tr>
 		<td colspan="10" class="BoletoTituloEsquerdo">Cedente</td>
-		<td class="BoletoTituloDireito">Agência/Código do Cedente</td>
+		<td class="BoletoTituloDireito">AgÃªncia/CÃ³digo do Cedente</td>
 	</tr>
 	<tr>
 		<td colspan="10" class="BoletoValorEsquerdo" style="text-align: left; padding-left : 0.1cm"><%= boleto.CedenteNome %></td>
@@ -294,11 +303,11 @@ Set boleto = Session("BoletoASP")
 	</tr>
 	<tr>
 		<td colspan="3" class="BoletoTituloEsquerdo">Data do Documento</td>
-		<td colspan="4" class="BoletoTituloEsquerdo">Número do Documento</td>
-		<td class="BoletoTituloEsquerdo">Espécie</td>
+		<td colspan="4" class="BoletoTituloEsquerdo">NÃºmero do Documento</td>
+		<td class="BoletoTituloEsquerdo">EspÃ©cie</td>
 		<td class="BoletoTituloEsquerdo">Aceite</td>
 		<td class="BoletoTituloEsquerdo">Data do Processamento</td>
-		<td class="BoletoTituloDireito">Nosso Número</td>
+		<td class="BoletoTituloDireito">Nosso NÃºmero</td>
 	</tr>
 	<tr>
 		<td colspan="3" class="BoletoValorEsquerdo"><%= boleto.DataDocumento %></td>
@@ -325,7 +334,7 @@ Set boleto = Session("BoletoASP")
 		<td class="BoletoValorDireito"><%= formatNumber(boleto.ValorDocumento, 2) %></td>
 	</tr>
 	<tr>
-		<td colspan="10" class="BoletoTituloEsquerdo">Instruções (termo de responsabilidade do cedente)</td>
+		<td colspan="10" class="BoletoTituloEsquerdo">InstruÃ§Ãµes (termo de responsabilidade do cedente)</td>
 		<td class="BoletoTituloDireito">(-) Desconto</td>
 	</tr>
 	<tr>
@@ -335,7 +344,7 @@ Set boleto = Session("BoletoASP")
 		<td class="BoletoValorDireito">&nbsp;</td>
 	</tr>
 	<tr>
-		<td class="BoletoTituloDireito">(-) Outras Deduções/Abatimento</td>
+		<td class="BoletoTituloDireito">(-) Outras DeduÃ§Ãµes/Abatimento</td>
 	</tr>
 	<tr>
 		<td class="BoletoValorDireito">&nbsp;</td>
@@ -347,7 +356,7 @@ Set boleto = Session("BoletoASP")
 		<td class="BoletoValorDireito">&nbsp;</td>
 	</tr>
 	<tr>
-		<td class="BoletoTituloDireito">(+) Outros Acréscimos</td>
+		<td class="BoletoTituloDireito">(+) Outros AcrÃ©scimos</td>
 	</tr>
 	<tr>
 		<td class="BoletoValorDireito">&nbsp;</td>
@@ -374,7 +383,7 @@ Set boleto = Session("BoletoASP")
 		<td colspan="9" class="BoletoValorSacador"><%= boleto.SacadorNome %>&nbsp;</td>
 	</tr>
 	<tr>
-		<td colspan="11" class="BoletoTituloDireito" style="text-align: right; padding-right: 0.1cm">Ficha de Compensação - Autenticação Mecânica</td>
+		<td colspan="11" class="BoletoTituloDireito" style="text-align: right; padding-right: 0.1cm">Ficha de CompensaÃ§Ã£o - AutenticaÃ§Ã£o MecÃ¢nica</td>
 	</tr>
 	<tr>
 		<td colspan="11" height="60" valign="top"><%= boleto.CodigoBarras() %>&nbsp;</td>
@@ -382,6 +391,13 @@ Set boleto = Session("BoletoASP")
 	<tr>
 		<td colspan="11" class="BoletoPontilhado">&nbsp;</td>
 	</tr>
+	<tr>
+		<td colspan="11" class="BoletoLinhaDigitavel" style="text-align: left; vertical-align:top">Linha DigitÃ¡vel: <%= Replace(Replace(boleto.LinhaDigitavel(), " ", ""), ".", "")%></td>
+	</tr>
+
+
+
+
 </table>
 <%
 Set boleto = Nothing
