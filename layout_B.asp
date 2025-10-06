@@ -143,6 +143,12 @@ Set boleto = Session("BoletoASP")
 		border-bottom: 1px solid #000000;
 		padding-bottom : 4px;
 	}
+		.Boleto td.BoletoCopyright {
+		font-size: 9px;
+		font-family: arial, verdana;
+		padding-left : 1px;
+		text-align: left
+	}
 </style>
 <table cellspacing="0" cellpadding="0" border="0" class="Boleto">
 	<tr>
@@ -169,6 +175,9 @@ Set boleto = Session("BoletoASP")
 	<!-- 		</ul> -->
 	<!-- 	</td> -->
 	<!-- </tr> -->
+	<tr>
+		<td colspan="11" class="BoletoCopyright" style="text-align: right; padding-right: 0.1cm">layout: BoletoASP: Copyright (c) 2015 RCDMK - rcdmk[at]hotmail[dot]com</td>
+	</tr>
 	<tr> 
 		<td colspan="11" class="BoletoPontilhado">&nbsp;</td>
 	</tr>
@@ -396,9 +405,6 @@ Set boleto = Session("BoletoASP")
 	<tr>
 		<td colspan="11" class="BoletoLinhaDigitavel" style="text-align: left; vertical-align:top">Linha Digitável: <%= Replace(Replace(boleto.LinhaDigitavel(), " ", ""), ".", "")%></td>
 	</tr>
-
-
-
 
 </table>
 <%
